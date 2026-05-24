@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prime Rewards — Free Gift Codes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--accent:#00e5a0;--accent2:#7c3aed;--text:#e8e8f0;--muted:#6b6b80;--radius:16px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    padding:0 0 48px;position:relative;overflow-x:hidden;
+  }
+  body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(90px);opacity:0.15;pointer-events:none;z-index:0;}
+  body::before{width:500px;height:500px;background:#7c3aed;top:-200px;left:-150px;}
+  body::after{width:400px;height:400px;background:#00e5a0;bottom:-100px;right:-100px;}
+
+  /* ── ADSTERRA TOP BANNER ── */
+  .ad-banner-top{
+    width:100%;max-width:728px;
+    padding:12px 16px 6px;
+    text-align:center;
+    position:relative;z-index:10;
+  }
+  .ad-label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+
+  /* ── ADSTERRA BOTTOM BANNER ── */
+  .ad-banner-bottom{
+    width:100%;max-width:728px;
+    margin-top:28px;padding:0 16px;
+    text-align:center;position:relative;z-index:10;
+  }
+
+  .wrapper{position:relative;z-index:1;width:100%;max-width:520px;padding:0 16px;margin-top:10px;}
+
+  .logo{text-align:center;margin-bottom:10px;}
+  .logo-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#7c3aed,#4f1dd4);
+    padding:9px 22px 9px 14px;border-radius:50px;
+    font-family:'Bebas Neue',sans-serif;font-size:24px;
+    letter-spacing:2px;color:#fff;box-shadow:0 0 32px rgba(124,58,237,0.4);
+  }
+  .logo-sub{margin-top:10px;color:var(--muted);font-size:13px;}
+
+  .section-title{
+    font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;
+    color:var(--muted);text-align:center;margin:24px 0 16px;
+  }
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  .cat-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:22px 14px 18px;
+    text-align:center;text-decoration:none;color:var(--text);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    transition:all 0.25s;position:relative;overflow:hidden;
+  }
+  .cat-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.25s;}
+  .cat-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.15);}
+  .cat-card:hover::before{opacity:1;}
+  .cat-card.gp::before{background:linear-gradient(135deg,rgba(0,229,160,0.08),transparent);}
+  .cat-card.ff::before{background:linear-gradient(135deg,rgba(255,69,0,0.1),transparent);}
+  .cat-card.rb::before{background:linear-gradient(135deg,rgba(0,168,255,0.08),transparent);}
+  .cat-card.amz::before{background:linear-gradient(135deg,rgba(255,153,0,0.08),transparent);}
+
+  .cat-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;z-index:1;}
+  .cat-icon.gp{background:rgba(0,229,160,0.12);}
+  .cat-icon.ff{background:rgba(255,69,0,0.15);}
+  .cat-icon.rb{background:rgba(0,168,255,0.12);}
+  .cat-icon.amz{background:rgba(255,153,0,0.12);}
+
+  .cat-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;position:relative;z-index:1;}
+  .cat-desc{font-size:11px;color:var(--muted);position:relative;z-index:1;}
+  .cat-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:0.5px;position:relative;z-index:1;}
+  .cat-badge.gp{background:rgba(0,229,160,0.15);color:#00e5a0;}
+  .cat-badge.ff{background:rgba(255,69,0,0.15);color:#ff4500;}
+  .cat-badge.rb{background:rgba(0,168,255,0.15);color:#00a8ff;}
+  .cat-badge.amz{background:rgba(255,153,0,0.15);color:#ff9900;}
+
+  .footer{text-align:center;margin-top:24px;color:var(--muted);font-size:12px;line-height:1.8;}
+  .footer a{color:var(--accent2);text-decoration:none;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .cat-card{animation:fadeUp 0.4s ease both;}
+  .cat-card:nth-child(1){animation-delay:0.05s;}
+  .cat-card:nth-child(2){animation-delay:0.1s;}
+  .cat-card:nth-child(3){animation-delay:0.15s;}
+  .cat-card:nth-child(4){animation-delay:0.2s;}
+</style>
+</head>
+<body>
+
+<!-- ===== ADSTERRA TOP BANNER ===== -->
+<div class="ad-banner-top">
+  <div class="ad-label">Advertisement</div>
+  <!-- Adsterra script yahan paste karo (728x90 leaderboard ya 320x50 mobile) -->
+  <!-- <script type="text/javascript" src="//YOUR_ADSTERRA_TOP_SCRIPT"></script> -->
+</div>
+<!-- ===== END ===== -->
+
+<div class="wrapper">
+  <div class="logo">
+    <div class="logo-badge">⭐ PRIME REWARDS</div>
+    <div class="logo-sub">Complete tasks • Claim free codes instantly</div>
+  </div>
+
+  <div class="section-title">— Choose Your Reward —</div>
+
+  <div class="grid">
+    <a href="googleplay.html" class="cat-card gp">
+      <div class="cat-icon gp">🎮</div>
+      <div class="cat-name">Google Play</div>
+      <div class="cat-desc">Redeem Code</div>
+      <div class="cat-badge gp">FREE</div>
+    </a>
+    <a href="freefire.html" class="cat-card ff">
+      <div class="cat-icon ff">🔥</div>
+      <div class="cat-name">Free Fire</div>
+      <div class="cat-desc">Redeem Code</div>
+      <div class="cat-badge ff">FREE</div>
+    </a>
+    <a href="roblox.html" class="cat-card rb">
+      <div class="cat-icon rb">🧱</div>
+      <div class="cat-name">Roblox</div>
+      <div class="cat-desc">Gift Card</div>
+      <div class="cat-badge rb">FREE</div>
+    </a>
+    <a href="amazon.html" class="cat-card amz">
+      <div class="cat-icon amz">🛒</div>
+      <div class="cat-name">Amazon</div>
+      <div class="cat-desc">Gift Card</div>
+      <div class="cat-badge amz">FREE</div>
+    </a>
+  </div>
+
+  <div class="footer">
+    by <a href="https://www.youtube.com/@primeshoaib2.0" target="_blank">@primeshoaib2.0</a> •
+    <a href="https://instagram.com/prime_shoaib_2.0" target="_blank">@prime_shoaib_2.0</a>
+  </div>
+</div>
+
+<!-- ===== ADSTERRA BOTTOM BANNER ===== -->
+<div class="ad-banner-bottom">
+  <div class="ad-label">Advertisement</div>
+  <!-- Adsterra script yahan paste karo (bottom) -->
+  <!-- <script type="text/javascript" src="//YOUR_ADSTERRA_BOTTOM_SCRIPT"></script> -->
+</div>
+<!-- ===== END ===== -->
+
+</body>
+</html>

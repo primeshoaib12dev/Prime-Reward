@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Free Fire Free Code — Prime Rewards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;
+    --accent:#ff4500;--accent2:#7c3aed;
+    --text:#e8e8f0;--muted:#6b6b80;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;
+    padding:0 0 48px;position:relative;overflow-x:hidden;
+  }
+  body::before,body::after{
+    content:'';position:fixed;border-radius:50%;
+    filter:blur(90px);opacity:0.14;pointer-events:none;z-index:0;
+  }
+  body::before{width:500px;height:500px;background:#7c3aed;top:-180px;left:-150px;}
+  body::after{width:400px;height:400px;background:#ff4500;bottom:-100px;right:-100px;}
+
+  /* ── ADSTERRA BANNER TOP ── */
+  .ad-banner-wrap{
+    width:100%;max-width:728px;
+    margin:0 auto;
+    padding:10px 16px 6px;
+    position:relative;z-index:10;
+    text-align:center;
+  }
+  .ad-label{
+    font-size:9px;color:var(--muted);letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:4px;
+  }
+  /* Adsterra placeholder box (remove in production if not needed) */
+  .ad-placeholder{
+    width:100%;max-width:728px;height:90px;
+    background:rgba(255,255,255,0.03);
+    border:1px dashed rgba(255,255,255,0.08);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.15);font-size:12px;
+    margin:0 auto;
+  }
+
+  /* ── ADSTERRA BANNER BOTTOM ── */
+  .ad-banner-bottom{
+    width:100%;max-width:728px;
+    margin:24px auto 0;
+    padding:0 16px;
+    text-align:center;
+    position:relative;z-index:10;
+  }
+
+  .wrapper{
+    position:relative;z-index:1;width:100%;max-width:460px;
+    padding:0 16px;margin-top:14px;
+  }
+
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);
+    font-size:13px;text-decoration:none;margin-bottom:18px;transition:color 0.2s;}
+  .back:hover{color:var(--text);}
+
+  .logo{text-align:center;margin-bottom:24px;}
+  .logo-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,rgba(255,69,0,0.2),rgba(255,69,0,0.06));
+    border:1px solid rgba(255,69,0,0.3);
+    padding:8px 20px;border-radius:50px;
+    font-family:'Bebas Neue',sans-serif;font-size:22px;
+    letter-spacing:2px;color:#ff4500;
+  }
+  .logo-sub{margin-top:8px;color:var(--muted);font-size:12px;}
+
+  /* Progress */
+  .progress-track{display:flex;align-items:center;margin-bottom:22px;}
+  .ps{flex:1;text-align:center;}
+  .ps .dot{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--card);border:2px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 5px;font-size:12px;font-weight:700;
+    color:var(--muted);transition:all 0.3s;position:relative;z-index:1;
+  }
+  .ps.done .dot{background:var(--accent);border-color:var(--accent);color:#000;}
+  .ps.active .dot{background:#7c3aed;border-color:#7c3aed;color:#fff;box-shadow:0 0 16px rgba(124,58,237,0.5);}
+  .ps .lbl{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
+  .ps.active .lbl{color:var(--text);}
+  .ps.done .lbl{color:var(--accent);}
+  .pl{flex:0.5;height:2px;background:var(--border);position:relative;top:-9px;transition:background 0.4s;}
+  .pl.done{background:var(--accent);}
+
+  /* Cards */
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:26px 22px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);display:none;
+  }
+  .card.active{display:block;animation:fadeUp 0.35s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+  .card-icon{
+    width:50px;height:50px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;margin-bottom:14px;
+    background:rgba(255,69,0,0.12);
+  }
+  .card h2{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:6px;}
+  .card p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;}
+  .card p b{color:var(--text);}
+
+  .email-display{
+    background:rgba(255,69,0,0.08);border:1px solid rgba(255,69,0,0.2);
+    border-radius:8px;padding:10px 14px;font-size:13px;color:var(--accent);
+    margin-bottom:16px;display:flex;align-items:center;gap:8px;
+  }
+
+  .input-wrap{position:relative;margin-bottom:14px;}
+  .input-wrap input{
+    width:100%;background:#0d0d16;border:1px solid var(--border);
+    border-radius:10px;padding:13px 16px 13px 44px;
+    color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;
+    transition:border-color 0.2s;
+  }
+  .input-wrap input:focus{border-color:#7c3aed;}
+  .input-wrap input::placeholder{color:var(--muted);}
+  .input-wrap .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);}
+
+  .btn{
+    width:100%;padding:14px;border:none;border-radius:10px;
+    font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+    cursor:pointer;transition:all 0.2s;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;
+  }
+  .btn-primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 8px 24px rgba(124,58,237,0.3);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn-accent{background:linear-gradient(135deg,#ff4500,rgba(255,69,0,0.7));color:#000;font-weight:800;}
+  .btn-accent:hover{transform:translateY(-1px);}
+  .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--muted);margin-bottom:10px;}
+  .btn-outline:hover{border-color:#ff4500;color:var(--text);}
+  .btn-outline:disabled{opacity:0.4;cursor:not-allowed;}
+
+  .ad-box{
+    background:#0d0d16;border:1px solid var(--border);
+    border-radius:12px;padding:14px;margin-bottom:12px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .ad-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .ad-icon.yt{background:rgba(255,0,0,0.15);}
+  .ad-icon.ig{background:rgba(225,48,108,0.15);}
+  .ad-info{flex:1;}
+  .ad-title{font-size:13px;font-weight:600;margin-bottom:2px;}
+  .ad-desc{font-size:11px;color:var(--muted);}
+  .ad-status{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;flex-shrink:0;}
+  .ad-status.pending{background:rgba(107,107,128,0.2);color:var(--muted);}
+  .ad-status.done{background:rgba(255,69,0,0.15);color:var(--accent);}
+
+  .timer-wrap{text-align:center;margin:14px 0;}
+  .timer-circle{
+    width:68px;height:68px;border-radius:50%;
+    border:3px solid var(--border);background:#0d0d16;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    margin:0 auto 8px;
+  }
+  .timer-num{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--accent);line-height:1;}
+  .timer-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  .timer-text{font-size:12px;color:var(--muted);}
+  .timer-text b{color:var(--text);}
+
+  /* ── WAITING OVERLAY ── */
+  .waiting-overlay{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:28px 0 8px;
+    text-align:center;
+  }
+  .waiting-overlay.show{display:flex;animation:fadeUp 0.3s ease;}
+  .wait-spinner{
+    width:56px;height:56px;border-radius:50%;
+    border:4px solid rgba(255,69,0,0.15);
+    border-top-color:#ff4500;
+    animation:spin 0.9s linear infinite;
+    margin-bottom:16px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .wait-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;letter-spacing:2px;
+    color:var(--text);margin-bottom:6px;
+  }
+  .wait-sub{font-size:13px;color:var(--muted);}
+  .wait-dots span{
+    display:inline-block;
+    animation:blink 1.2s infinite;
+    color:var(--accent);font-size:18px;font-weight:700;
+  }
+  .wait-dots span:nth-child(2){animation-delay:0.2s;}
+  .wait-dots span:nth-child(3){animation-delay:0.4s;}
+  @keyframes blink{0%,80%,100%{opacity:0;}40%{opacity:1;}}
+
+  /* ── CODE BOX ── */
+  .code-box{
+    background:#0a0a14;border:2px solid var(--accent);
+    border-radius:12px;padding:20px;text-align:center;margin:16px 0;
+    box-shadow:0 0 28px rgba(255,69,0,0.15);
+    animation:pulse 2s infinite;display:none;
+  }
+  .code-box.show{display:block;animation:fadeUp 0.4s ease, pulse 2s 0.4s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,69,0,0.4);}50%{box-shadow:0 0 0 8px rgba(255,69,0,0);}}
+  .code-label{font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;font-weight:700;}
+  .code-value{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:4px;color:#fff;word-break:break-all;}
+  .copy-btn{
+    margin-top:12px;background:rgba(255,69,0,0.1);
+    border:1px solid var(--accent);color:var(--accent);
+    padding:8px 20px;border-radius:8px;cursor:pointer;
+    font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;
+    transition:all 0.2s;width:100%;
+  }
+  .copy-btn:hover{background:rgba(255,69,0,0.2);}
+
+  .redeem-btns{display:none;}
+  .redeem-btns.show{display:block;animation:fadeUp 0.3s ease;}
+
+  .info-badge{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);
+    border-radius:8px;padding:10px 14px;font-size:12px;color:var(--muted);margin-top:12px;
+  }
+  .info-badge span{color:var(--text);}
+
+  @media(max-width:480px){.card{padding:20px 14px;}}
+</style>
+</head>
+<body>
+
+  <!-- ===== ADSTERRA BANNER — YAHAN APNA SCRIPT DAALO ===== -->
+  <div class="ad-banner-wrap" id="adBanner">
+    <div class="ad-label">Advertisement</div>
+    <!-- Adsterra ka script/iframe yahan paste karo -->
+    <!-- <script type="text/javascript" src="//YOUR_ADSTERRA_CODE"></script> -->
+  </div>
+  <!-- ===== ADSTERRA BANNER END ===== -->
+
+<div class="wrapper">
+  <a href="index.html" class="back">← Back to Categories</a>
+
+  <div class="logo">
+    <div class="logo-badge">🔥 FREE FIRE REWARDS</div>
+    <div class="logo-sub">by @primeshoaib2.0 • Complete tasks • Get free code</div>
+  </div>
+
+  <div class="progress-track">
+    <div class="ps active" id="ps1"><div class="dot">1</div><div class="lbl">Email</div></div>
+    <div class="pl" id="pl1"></div>
+    <div class="ps" id="ps2"><div class="dot">2</div><div class="lbl">Subscribe</div></div>
+    <div class="pl" id="pl2"></div>
+    <div class="ps" id="ps3"><div class="dot">3</div><div class="lbl">Like+Follow</div></div>
+    <div class="pl" id="pl3"></div>
+    <div class="ps" id="ps4"><div class="dot">🎁</div><div class="lbl">Reward</div></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card active" id="step1">
+    <div class="card-icon">🔥</div>
+    <h2>Enter Your Email</h2>
+    <p>Enter your email to claim your <b>Free Free Fire Code</b>. Complete 2 quick tasks!</p>
+    <div class="input-wrap">
+      <span class="ico">✉</span>
+      <input type="email" id="emailInput" placeholder="yourname@gmail.com"/>
+    </div>
+    <button class="btn btn-primary" onclick="goStep2()">Continue →</button>
+    <div class="info-badge" style="margin-top:12px;">🔒 <span>Your email is only used to send the reward.</span></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card" id="step2">
+    <div class="card-icon">📺</div>
+    <h2>Task 1 — Subscribe</h2>
+    <div class="email-display">✉ <span id="eshow2"></span></div>
+    <p>Visit our YouTube channel and <b>Subscribe</b>. Wait 30 seconds to unlock Task 2.</p>
+    <div class="ad-box">
+      <div class="ad-icon yt">▶</div>
+      <div class="ad-info">
+        <div class="ad-title">@primeshoaib2.0 — YouTube</div>
+        <div class="ad-desc">Click Visit → Subscribe the channel</div>
+      </div>
+      <div class="ad-status pending" id="ad1s">Pending</div>
+    </div>
+    <button class="btn btn-outline" id="vbtn1" onclick="visitAd1()">🔗 Visit &amp; Subscribe</button>
+    <div id="tw1" style="display:none;" class="timer-wrap">
+      <div class="timer-circle">
+        <div class="timer-num" id="tn1">30</div>
+        <div class="timer-lbl">sec</div>
+      </div>
+      <div class="timer-text">Stay on the page — <b>don't close it</b></div>
+    </div>
+    <button class="btn btn-primary" id="nb1" onclick="goStep3()" disabled>Next Task →</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card" id="step3">
+    <div class="card-icon">👍</div>
+    <h2>Task 2 — Like &amp; Follow</h2>
+    <div class="email-display">✉ <span id="eshow3"></span></div>
+    <p>Complete both tasks — <b>Like the video</b> &amp; <b>Follow on Instagram</b>. Wait 30 seconds.</p>
+    <div class="ad-box">
+      <div class="ad-icon yt">▶</div>
+      <div class="ad-info">
+        <div class="ad-title">Like &amp; Comment Video</div>
+        <div class="ad-desc">Visit video → Like + drop a comment</div>
+      </div>
+      <div class="ad-status pending" id="ad2s">Pending</div>
+    </div>
+    <button class="btn btn-outline" id="vbtn2" onclick="visitAd2()">🔗 Visit Video &amp; Like</button>
+    <div class="ad-box" style="margin-top:4px;">
+      <div class="ad-icon ig">📸</div>
+      <div class="ad-info">
+        <div class="ad-title">Follow @prime_shoaib_2.0</div>
+        <div class="ad-desc">Instagram follow to support</div>
+      </div>
+      <div class="ad-status pending" id="ad3s">Pending</div>
+    </div>
+    <button class="btn btn-outline" id="vbtn3" onclick="visitIg()" style="margin-bottom:12px;">📸 Follow on Instagram</button>
+    <div id="tw2" style="display:none;" class="timer-wrap">
+      <div class="timer-circle">
+        <div class="timer-num" id="tn2">30</div>
+        <div class="timer-lbl">sec</div>
+      </div>
+      <div class="timer-text">Completing tasks — <b>please wait</b></div>
+    </div>
+    <button class="btn btn-primary" id="nb2" onclick="goStep4()" disabled>🎁 Claim My Code</button>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card" id="step4">
+    <div class="card-icon">🎉</div>
+    <h2>Free Fire Code Ready!</h2>
+    <div class="email-display">✉ <span id="eshow4"></span></div>
+
+    <!-- Waiting overlay -->
+    <div class="waiting-overlay" id="waitOverlay">
+      <div class="wait-spinner"></div>
+      <div class="wait-title">Fetching Your Code</div>
+      <div class="wait-sub">Please wait<span class="wait-dots"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+
+    <!-- Code box (hidden until timer done) -->
+    <div class="code-box" id="codeBox">
+      <div class="code-label">⭐ Your Code</div>
+      <div class="code-value" id="redeemCode">--------</div>
+      <button class="copy-btn" onclick="copyCode()">📋 Copy Code</button>
+    </div>
+
+    <div class="redeem-btns" id="redeemBtns">
+      <a href="https://reward.ff.garena.com/en" target="_blank" class="btn btn-accent" style="margin-bottom:10px;">🔥 Redeem on Free Fire</a>
+      <a href="index.html" class="btn btn-outline">← Get Another Code</a>
+      <div class="info-badge">ℹ️ <span>Each code is one-time use. Redeem immediately!</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADSTERRA BANNER BOTTOM -->
+<div class="ad-banner-bottom" id="adBannerBottom">
+  <div class="ad-label">Advertisement</div>
+  <!-- Adsterra ka script/iframe yahan paste karo (bottom) -->
+  <!-- <script type="text/javascript" src="//YOUR_ADSTERRA_BOTTOM_CODE"></script> -->
+</div>
+
+<script>
+  const YT_CHANNEL = "https://www.youtube.com/@primeshoaib2.0";
+  const YT_VIDEO   = "https://youtu.be/hkuKPacCXDU?si=P51lzQLwJObCKCcY";
+  const INSTAGRAM  = "https://instagram.com/prime_shoaib_2.0";
+  const CODES = ["AAAA-BBBB-CCCC-DDDD", "EEEE-FFFF-GGGG-HHHH", "IIII-JJJJ-KKKK-LLLL"];
+
+  let userEmail = "";
+  let usedCodes = JSON.parse(localStorage.getItem("used_freefire.html") || "[]");
+  let igVisited = false, vidVisited = false;
+
+  function setProgress(step) {
+    [1,2,3,4].forEach(i => {
+      const el = document.getElementById("ps"+i);
+      el.className = i < step ? "ps done" : i === step ? "ps active" : "ps";
+    });
+    [1,2,3].forEach(i => {
+      document.getElementById("pl"+i).className = i < step ? "pl done" : "pl";
+    });
+  }
+
+  function showStep(n) {
+    [1,2,3,4].forEach(i => document.getElementById("step"+i).classList.remove("active"));
+    document.getElementById("step"+n).classList.add("active");
+    setProgress(n);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function goStep2() {
+    const e = document.getElementById("emailInput").value.trim();
+    if (!e || !e.includes("@") || !e.includes(".")) { alert("Please enter a valid email!"); return; }
+    userEmail = e;
+    document.getElementById("eshow2").textContent = e;
+    showStep(2);
+  }
+
+  function visitAd1() {
+    window.open(YT_CHANNEL, "_blank");
+    document.getElementById("vbtn1").disabled = true;
+    document.getElementById("vbtn1").textContent = "✅ Visited!";
+    document.getElementById("tw1").style.display = "block";
+    startTimer("tn1", 30, function() {
+      document.getElementById("ad1s").className = "ad-status done";
+      document.getElementById("ad1s").textContent = "Done ✓";
+      document.getElementById("nb1").disabled = false;
+    });
+  }
+
+  function goStep3() {
+    document.getElementById("eshow3").textContent = userEmail;
+    showStep(3);
+  }
+
+  function visitAd2() {
+    window.open(YT_VIDEO, "_blank");
+    document.getElementById("vbtn2").disabled = true;
+    document.getElementById("vbtn2").textContent = "✅ Visited!";
+    vidVisited = true;
+    checkTask3();
+  }
+
+  function visitIg() {
+    window.open(INSTAGRAM, "_blank");
+    document.getElementById("vbtn3").disabled = true;
+    document.getElementById("vbtn3").textContent = "✅ Followed!";
+    document.getElementById("ad3s").className = "ad-status done";
+    document.getElementById("ad3s").textContent = "Done ✓";
+    igVisited = true;
+    checkTask3();
+  }
+
+  function checkTask3() {
+    if (vidVisited && igVisited) {
+      document.getElementById("tw2").style.display = "block";
+      startTimer("tn2", 30, function() {
+        document.getElementById("ad2s").className = "ad-status done";
+        document.getElementById("ad2s").textContent = "Done ✓";
+        document.getElementById("nb2").disabled = false;
+      });
+    }
+  }
+
+  function goStep4() {
+    document.getElementById("eshow4").textContent = userEmail;
+    showStep(4);
+
+    // Pick code
+    const avail = CODES.filter(c => !usedCodes.includes(c));
+    let code = avail.length > 0
+      ? avail[Math.floor(Math.random() * avail.length)]
+      : "NO-MORE-CODES";
+    if (avail.length > 0) {
+      usedCodes.push(code);
+      localStorage.setItem("used_freefire.html", JSON.stringify(usedCodes));
+    }
+
+    // Show waiting overlay for 3 seconds, then reveal code
+    document.getElementById("waitOverlay").classList.add("show");
+    setTimeout(function() {
+      document.getElementById("waitOverlay").classList.remove("show");
+      document.getElementById("redeemCode").textContent = code;
+      document.getElementById("codeBox").classList.add("show");
+      document.getElementById("redeemBtns").classList.add("show");
+    }, 3000);
+  }
+
+  function copyCode() {
+    const code = document.getElementById("redeemCode").textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      const btn = document.querySelector(".copy-btn");
+      btn.textContent = "✅ Copied!";
+      setTimeout(() => btn.textContent = "📋 Copy Code", 2000);
+    });
+  }
+
+  function startTimer(id, secs, cb) {
+    let r = secs;
+    const el = document.getElementById(id);
+    const iv = setInterval(() => {
+      r--;
+      el.textContent = r;
+      if (r <= 0) { clearInterval(iv); el.textContent = "✓"; cb(); }
+    }, 1000);
+  }
+</script>
+</body>
+</html>
